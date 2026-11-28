@@ -21,6 +21,16 @@
    "fiches": 4666
   },
   {
+   "id": "eds",
+   "type": "kobo",
+   "titre": "Remplir la fiche EDS (enterrement digne et sécurisé)",
+   "formulaire": "FICHE DE COLLECTE DES DONNEES EDS",
+   "url": "https://ee.kobotoolbox.org/x/CK9INjro",
+   "alimente": "Évaluations › EDS",
+   "delai": "environ une heure",
+   "fiches": 0
+  },
+  {
    "id": "ppl",
    "type": "kobo",
    "titre": "Déclarer ou mettre à jour un PPL infecté",
@@ -41,5 +51,5 @@
    "fiches": 2
   }
  ],
- "upd": "2026-11-28T17:49:47"
+ "upd": "2026-11-28T18:44:44"
 }
