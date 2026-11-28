@@ -19,9 +19,11 @@ KNOWN = {
     "KOBO_UID_ESS": ("evaluations", "Effectuer une Évaluation PCI (EBOD RAT)", "Évaluations › EBOD RAT", "quelques heures"),
     "KOBO_UID_DOCS": ("documents", "Déposer un document (compte rendu, rapport, plan…)", "Docs & Liens › Documents", "environ une heure"),
     "KOBO_UID_PPL": ("ppl", "Déclarer ou mettre à jour un PPL infecté", "Évaluations › PPL", "environ une heure"),
+    "KOBO_UID_EDS": ("eds", "Remplir la fiche EDS (enterrement digne et sécurisé)", "Évaluations › EDS", "environ une heure"),
 }
-ORDER = ["sitreps", "evaluations", "ppl", "documents"]
+ORDER = ["sitreps", "evaluations", "eds", "ppl", "documents"]
 ENKETO_PPL = "ZTKeReRt"           # formulaire PPL retrouvé par son lien si KOBO_UID_PPL n'est pas défini
+ENKETO_EDS = "CK9INjro"           # formulaire EDS retrouvé par son lien si KOBO_UID_EDS n'est pas défini
 
 
 def kobo(uid, h):
@@ -74,6 +76,11 @@ def main():
             V["KOBO_UID_PPL"] = find_by_enketo(ENKETO_PPL, h)
         except Exception as e:
             print("Formulaire PPL non retrouvé :", e)
+    if not V.get("KOBO_UID_EDS"):
+        try:
+            V["KOBO_UID_EDS"] = find_by_enketo(ENKETO_EDS, h)
+        except Exception as e:
+            print("Formulaire EDS non retrouvé :", e)
     out = []
     for var in sorted(k for k in V if re.fullmatch(r"KOBO_UID(_[A-Z0-9]+)?", k) and V[k]):
         uid = str(V[var]).strip()
