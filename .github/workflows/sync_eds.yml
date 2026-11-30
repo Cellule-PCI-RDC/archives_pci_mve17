@@ -14,6 +14,7 @@ jobs:
       ACCES_CODE: ${{ secrets.ACCES_CODE }}
       KOBO_SERVER: ${{ vars.KOBO_SERVER }}
       KOBO_UID_EDS: ${{ vars.KOBO_UID_EDS }}
+      EDS_IMPORT_KEY: ${{ secrets.EDS_IMPORT_KEY }}   # lecture de l'historique FHI 360 + Croix-Rouge
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
