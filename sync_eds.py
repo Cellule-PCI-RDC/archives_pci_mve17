@@ -205,7 +205,32 @@ def from_kobo():
         if not j.get("next"): break
         start += 1000
     print(len(subs), "fiche(s) EDS dans Kobo")
-    return [row(s, lab) for s in subs if (s.get("_validation_status") or {}).get("uid") != "validation_status_not_approved"]
+    # historique FHI 360 + Croix-Rouge : les fiches pas (encore) dans Kobo sont lues dans le fichier chiffré du dépôt
+    seen = {str(s.get(k) or "").replace("uuid:", "") for s in subs for k in ("_uuid", "meta/instanceID", "meta/rootUuid")}   # y compris les fiches « non approuvées »
+    hist = historique()
+    add = [r for r in hist if r["_iid"].replace("uuid:", "") not in seen]
+    print(f"Historique : {len(hist)} fiche(s), dont {len(hist) - len(add)} déjà dans Kobo et {len(add)} ajoutée(s) depuis {HIST}")
+    keep = [s for s in subs if (s.get("_validation_status") or {}).get("uid") != "validation_status_not_approved"]
+    return [row(s, lab) for s in keep + add]
+
+
+HIST = "eds_import.enc"   # bases FHI 360 et Croix-Rouge nettoyées, chiffrées avec le secret EDS_IMPORT_KEY
+
+
+def historique():
+    """Fiches historiques (format Kobo). Une fiche déjà présente dans Kobo n'est jamais comptée deux fois :
+    c'est la version Kobo qui fait foi (corrections, validation)."""
+    k = (os.environ.get("EDS_IMPORT_KEY") or "").strip()
+    if not os.path.exists(HIST):
+        print("Pas de fichier historique : seules les fiches Kobo sont publiées."); return []
+    if not k:
+        print("::warning::EDS_IMPORT_KEY absent : l'historique EDS n'est pas lu (seules les fiches Kobo sont publiées)."); return []
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    raw = open(HIST, "rb").read()
+    try:
+        return json.loads(gzip.decompress(AESGCM(base64.b64decode(k)).decrypt(raw[:12], raw[12:], None)))
+    except Exception:
+        sys.exit("EDS_IMPORT_KEY ne déchiffre pas eds_import.enc : recopiez le secret exactement.")
 
 
 def main():
