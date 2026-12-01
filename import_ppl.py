@@ -1,5 +1,6 @@
 """
-Import unique des PPL du classeur Excel (11/11/2026) dans le formulaire Kobo PPL.
+Import des PPL du classeur Excel dans le formulaire Kobo PPL (11/11/2026, puis mise à jour du 01/12/2026 :
+nouveaux PPL créés, PPL existants complétés en modifiant leur fiche Kobo grâce à meta/deprecatedID).
 
 ppl_import.enc contient les fiches (noms compris) chiffrées avec une clé aléatoire : le fichier est
 illisible sans le secret PPL_IMPORT_KEY. Après un import réussi, le workflow supprime ce fichier du dépôt.
@@ -100,7 +101,13 @@ def main():
         body = "".join(f"<{g}>{''.join(x)}</{g}>" for g, x in groups.items())
         fh = f"<formhub><uuid>{fuuid}</uuid></formhub>" if fuuid else ""
         return (f'<?xml version="1.0" ?><{uid} id="{uid}" version="{ver}">{fh}{body}'
-                f'<__version__>{ver}</__version__><meta><instanceID>{rec["_iid"]}</instanceID></meta></{uid}>').encode()
+                f'<__version__>{ver}</__version__><meta><instanceID>{rec["_iid"]}</instanceID>'
+                + (f'<deprecatedID>{rec["_dep"]}</deprecatedID>' if rec.get("_dep") else '')   # modification d'une fiche déjà dans Kobo
+                + f'</meta></{uid}>').encode()
+
+    def accepted(res):
+        # Kobo répond 201 (fiche créée) ou 202 (fiche déjà reçue) ; une redirection ou une page web n'est pas un succès
+        return res is not None and (res.status_code in (201, 202) or (res.status_code == 200 and "<openrosaresponse" in res.text.lower()))
 
     url, ok, dup, err = None, 0, 0, []
     for i, rec in enumerate(recs):
@@ -110,13 +117,15 @@ def main():
         for u in cand:
             for t in range(3):
                 try:
-                    res = requests.post(u, headers={**h, "X-OpenRosa-Version": "1.0"}, files=files(), timeout=60)
+                    res = requests.post(u, headers={**h, "X-OpenRosa-Version": "1.0"}, files=files(), timeout=60, allow_redirects=False)
                     break
                 except requests.RequestException:
                     time.sleep(3 * (t + 1))
-            if res is not None and res.status_code in (200, 201, 202):
+            if accepted(res):
                 url = u; break
-        if res is not None and res.status_code in (200, 201, 202):
+            if res is not None and i == 0:
+                print(f"  {u} → HTTP {res.status_code} {res.text[:150]!r}")
+        if accepted(res):
             if "duplicate" in res.text.lower(): dup += 1
             else: ok += 1
         else:
@@ -126,6 +135,14 @@ def main():
         if (i + 1) % 50 == 0: print(f"{i + 1}/{len(recs)}…")
     print(f"Import terminé : {ok} fiche(s) créée(s), {dup} déjà présente(s), {len(err)} erreur(s). Adresse utilisée : {url}")
     for e in err[:10]: print(" ", e)
+    try:                                                       # contrôle : nombre de fiches réellement présentes dans Kobo
+        r = requests.get(f"{srv}/api/v2/assets/{uid}/data/", headers=h, params={"format": "json", "limit": 1}, timeout=60)
+        n = r.json().get("count") if r.ok else None
+        print(f"Contrôle : le formulaire PPL contient maintenant {n} fiche(s) dans Kobo.")
+        if n == 0:
+            sys.exit("Aucune fiche n'est arrivée dans Kobo malgré les réponses du serveur : envoyez ce journal.")
+    except requests.RequestException:
+        pass
     if err:
         sys.exit("Import incomplet : ppl_import.enc est conservé pour pouvoir relancer.")
     open(".import_ok", "w").write("ok")
