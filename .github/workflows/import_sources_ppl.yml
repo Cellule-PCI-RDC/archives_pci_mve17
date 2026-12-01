@@ -1,0 +1,29 @@
+name: Alimenter la base PPL de référence (autres bases Kobo)
+on:
+  schedule: [{cron: "41 */6 * * *"}]   # toutes les 6 heures
+  workflow_dispatch:
+    inputs:
+      simulation:
+        description: "Simulation (oui = tout calculer sans rien envoyer à Kobo)"
+        type: choice
+        options: ["non", "oui"]
+        default: "non"
+permissions: {contents: read}
+concurrency: {group: kobo-ppl-reference, cancel-in-progress: false}
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      KOBO_TOKEN: ${{ secrets.KOBO_TOKEN }}
+      KOBO_SERVER: ${{ vars.KOBO_SERVER }}
+      KOBO_UID_PPL: ${{ vars.KOBO_UID_PPL }}        # base de référence (défaut : aYYZXuZGBcYrNFP67XqzgJ)
+      PPL_SOURCES: ${{ vars.PPL_SOURCES }}          # sources « uid:type » (défaut : aZrS5BhFnJL4BHRBVeMXJU:outil_pci)
+      PPL_SIMULATION: ${{ github.event.inputs.simulation }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests rapidfuzz
+      - name: Lire les sources, nettoyer, dédoublonner et ajouter les nouveaux PPL
+        run: python import_sources_ppl.py
