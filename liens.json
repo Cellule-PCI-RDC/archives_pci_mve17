@@ -18,7 +18,7 @@
    "url": "https://ee.kobotoolbox.org/x/kym6EbqI",
    "alimente": "Évaluations › EBOD RAT",
    "delai": "quelques heures",
-   "fiches": 4912
+   "fiches": 4929
   },
   {
    "id": "eds",
@@ -38,7 +38,7 @@
    "url": "https://ee.kobotoolbox.org/x/ZTKeReRt",
    "alimente": "Évaluations › PPL infectés",
    "delai": "environ une heure",
-   "fiches": 838
+   "fiches": 841
   },
   {
    "id": "ppl_inv",
@@ -48,7 +48,7 @@
    "url": "https://ee.kobotoolbox.org/x/f1qhHY5I",
    "alimente": "Évaluations › PPL investigués",
    "delai": "environ une heure",
-   "fiches": 50
+   "fiches": 54
   },
   {
    "id": "documents",
@@ -61,5 +61,5 @@
    "fiches": 11
   }
  ],
- "upd": "2026-12-10T18:56:34"
+ "upd": "2026-12-11T11:10:36"
 }
