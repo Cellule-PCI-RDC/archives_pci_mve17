@@ -1,0 +1,12 @@
+{
+ "v": 1,
+ "upd": "2026-12-23T19:04:00",
+ "note": "Accès des usagers (chiffrés). Ne pas modifier à la main : utilisez « Gérer les accès » dans l’application.",
+ "u": {},
+ "r": {
+  "s": "/cYvV7jHintpErZi2+fRFQ==",
+  "it": 300000,
+  "iv": "Qdt/zzcGMJZReSCV",
+  "ct": "7Zu5zEcKaFO4A/H6gW4dq06BRK8oGKq60z2PSQ=="
+ }
+}
