@@ -38,6 +38,13 @@ def summarize(rows):
     return {"upd": datetime.datetime.utcnow().isoformat(timespec="seconds"),
             "p": {k: {d: sorted(v) for d, v in o.items()} for k, o in p.items()}}
 
+# Les Sitreps sont publics : seuls les champs affichés par l'application sont publiés (pas de métadonnées Kobo,
+# GPS, identifiants d'appareil ni nom d'utilisateur Kobo).
+PUBLIC_FIELDS = {"province", "zone_sante", "date_rapport", "version_rapport", "rapporteur", "_submission_time", "end", "_id"}
+
+def public_row(r):
+    return {k: v for k, v in r.items() if k.split("/")[-1] in PUBLIC_FIELDS or re.match(r"act\d+_(statut|realisations|defis)$", k.split("/")[-1])}
+
 def fetch_all():
     server = os.environ.get("KOBO_SERVER", "https://kf.kobotoolbox.org")
     url = f"{server}/api/v2/assets/{os.environ['KOBO_UID']}/data/?format=json&limit=1000"
@@ -146,12 +153,12 @@ def opens_with(path, code):
         return False
 
 if __name__ == "__main__":
-    # Code d'accès : secret ACCESS_CODE (ou ACCES_CODE, ancien nom). Un code vide est refusé :
-    # le site refuse un code vide, donc des données chiffrées avec "" ne pourraient jamais s'ouvrir.
+    # Les Sitreps sont publics : le workflow fournit le code public PCI-MVE17-public (format de transport lu par le site
+    # sans saisie). Un code vide est refusé.
     CODE = (os.environ.get("ACCESS_CODE") or os.environ.get("ACCES_CODE") or "").strip()
     if not CODE:
         raise SystemExit("ERREUR : secret ACCESS_CODE absent ou vide (Settings > Secrets and variables > Actions).")
-    rows = fetch_all()
+    rows = [public_row(r) for r in fetch_all()]
     ess = esz = None
     if os.environ.get("KOBO_UID_ESS"):
         try:
