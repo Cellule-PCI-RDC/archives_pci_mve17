@@ -5,8 +5,8 @@
      (.json) attendent toujours la réponse du serveur : la copie enregistrée ne sert que sans réseau (ou après 30 s).
    • Hors ligne : la dernière copie enregistrée est affichée. Les données restent chiffrées comme sur le site.
    Pour forcer la mise à jour de tous les appareils, changer la valeur de V. */
-const V = 'archives-pci-v2';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
+const V = 'archives-pci-v3';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'splash-emblem.png',
   'kdf.json', 'summary.json', 'liens.json', 'docs_form.json', 'epi.json', 'epidemio.html', 'acces.json',
   'data.enc.json', 'evaluations.enc.json', 'eds.enc.json', 'ppl.enc.json', 'ppl_inv.enc.json', 'docs.enc.json'];
 const LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js',
