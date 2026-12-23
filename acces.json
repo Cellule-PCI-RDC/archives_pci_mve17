@@ -1,12 +1,19 @@
 {
  "v": 1,
- "upd": "2026-12-23T19:04:00",
+ "upd": "2026-12-23T19:10:24",
  "note": "Accès des usagers (chiffrés). Ne pas modifier à la main : utilisez « Gérer les accès » dans l’application.",
- "u": {},
+ "u": {
+  "96886cfa1cea0ab04be9afef6f4cc709": {
+   "s": "WAAUbGymQS+8NO8jHqtcHg==",
+   "it": 200000,
+   "iv": "dVioPzs1OugwDo2V",
+   "ct": "h6gdlRWSfPWictG0ldI9SiL0Rgl+5d8Alq0gwLYmLy+UJoTfEGP7amA7EAzXBfk8zGYrmzwY6w/9nzmLWzv37JuKfU0wjfAP1gW+IrputkVatabdWepT9agkhx8qgMZFo0LxYQcWLVbRi6sJSxiEkbLI2O0y1inYU74EAuGQJT6XSWDuwHD8KsgtcpIWBHZMeE7MGyUG8UFOUfejyIjpWif1AMMvF3kKsH2wEjtvOnNExbq8A/jYDrttQKTsYOUBaAm0wUKzb5QI+sQDZwCZ/iX9C3xzSDwNATDFg3VBucOW33dd+TG3PzPMb9qraXb9niNajQ+r4yrtiPD4pxQE+938vMrH5CupWsZZD2RqweaSWEUv6xRPqPJC3GOWd5+Gbg5W3PQq86jANBU1BQbMQxkWlgYEzuS+AxxPDk3u5gXnsBFORFNvTQqyN6CKtvA2+7AW9wHJ"
+  }
+ },
  "r": {
-  "s": "/cYvV7jHintpErZi2+fRFQ==",
+  "s": "JGzc5FpABliFKGq4fy7xpg==",
   "it": 300000,
-  "iv": "Qdt/zzcGMJZReSCV",
-  "ct": "7Zu5zEcKaFO4A/H6gW4dq06BRK8oGKq60z2PSQ=="
+  "iv": "NOtGmjs5CRSwO3LB",
+  "ct": "SEtinMiPk++VC5bW1bOuMDWsRzh5kutNATwkUdlds3sjC94RY/8VUUDd0krAbPhWIVT0Khovi0VVox262I7rnQbl772FTHIgKzc/metGjG0ER0G7oeZ61b53Vg8Xb6d5/gaDU2YscLwqG/oavjqtHk/JjibOwmKe/7SgSevGAG+Z5b8CQfW5DRuSC1CbWdsw/shwcPpPZUwREAptrtGnmijqaQZtW01Zcj1DYrQPRAX667lo9yxHYfCaIjCyUAjWgHFRzF+fFOcdHhmcPmihxn3ndeMEPqPrTb8Ry7B8XLNG+gvcUCgwg21Iu6MiA1e72hMf54whoiAbCCqf/WMQlK9auxO+Bg1Fl7jIwMxZfDi7NY4JduKARlVL8FFxmwF2UzrqCvY="
  }
 }
