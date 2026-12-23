@@ -22,8 +22,7 @@ jobs:
           KOBO_UID: ${{ vars.KOBO_UID }}
           KOBO_UID_ESS: ${{ vars.KOBO_UID_ESS }}
           KOBO_TOKEN: ${{ secrets.KOBO_TOKEN }}
-          ACCESS_CODE: ${{ secrets.ACCESS_CODE }}
-          ACCES_CODE: ${{ secrets.ACCES_CODE }}
+          ACCESS_CODE: "PCI-MVE17-public"   # rubrique publique : code public connu du site (aucun secret)
       - run: |
           git config user.name "sync-bot"
           git config user.email "sync-bot@users.noreply.github.com"

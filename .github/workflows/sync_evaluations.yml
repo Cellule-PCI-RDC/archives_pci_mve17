@@ -13,12 +13,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install pandas openpyxl requests cryptography
-      - name: Générer evaluations.enc.json (chiffré avec le code d'accès) depuis la base Kobo des évaluations
+      - name: Générer evaluations.enc.json (rubrique publique) depuis la base Kobo des évaluations
         run: python sync_evaluations.py --uid-pci "$KOBO_UID_ESS" --sortie evaluations.enc.json
         env:
           KOBO_TOKEN: ${{ secrets.KOBO_TOKEN }}
-          ACCESS_CODE: ${{ secrets.ACCESS_CODE }}
-          ACCES_CODE: ${{ secrets.ACCES_CODE }}
+          ACCESS_CODE: "PCI-MVE17-public"   # rubrique publique : code public connu du site (aucun secret)
           KOBO_SERVER: ${{ vars.KOBO_SERVER }}
           KOBO_UID_ESS: ${{ vars.KOBO_UID_ESS }}
           KOBO_LANG: ${{ vars.KOBO_LANG }}
