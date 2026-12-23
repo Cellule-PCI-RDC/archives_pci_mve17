@@ -1,10 +1,11 @@
 /* Archives PCI MVE17 — fonctionnement hors ligne (service worker).
    • À l'installation : l'application, ses bibliothèques et les fichiers de données sont enregistrés sur l'appareil.
-   • En ligne : la version la plus récente est toujours demandée au serveur (et enregistrée) ; si le réseau ne répond
-     pas dans les 8 secondes, la copie enregistrée est affichée en attendant.
+   • En ligne : la version la plus récente est toujours demandée au serveur (et enregistrée). Pour l'application, si le
+     réseau ne répond pas dans les 8 secondes, la copie enregistrée est affichée en attendant. Les fichiers de données
+     (.json) attendent toujours la réponse du serveur : la copie enregistrée ne sert que sans réseau (ou après 30 s).
    • Hors ligne : la dernière copie enregistrée est affichée. Les données restent chiffrées comme sur le site.
    Pour forcer la mise à jour de tous les appareils, changer la valeur de V. */
-const V = 'archives-pci-v1';
+const V = 'archives-pci-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
   'kdf.json', 'summary.json', 'liens.json', 'docs_form.json', 'epi.json', 'epidemio.html', 'acces.json',
   'data.enc.json', 'evaluations.enc.json', 'eds.enc.json', 'ppl.enc.json', 'ppl_inv.enc.json', 'docs.enc.json'];
@@ -31,13 +32,13 @@ function fromNetwork(req, k) {
     return r;
   });
 }
-function networkFirst(e, k) {
+function networkFirst(e, k, wait) {
   const net = fromNetwork(e.request, k);
   e.waitUntil(net.catch(() => {}));
   const cached = () => caches.match(k);
   return new Promise(res => {
     let done = false;
-    const t = setTimeout(() => cached().then(c => { if (c && !done) { done = true; res(c); } }), 8000);
+    const t = setTimeout(() => cached().then(c => { if (c && !done) { done = true; res(c); } }), wait || 8000);
     net.then(r => { if (done) return; if (r.ok || !r.status) { done = true; clearTimeout(t); res(r); }
                     else cached().then(c => { done = true; clearTimeout(t); res(c || r); }); })
        .catch(() => cached().then(c => { if (done) return; done = true; clearTimeout(t);
@@ -55,7 +56,7 @@ self.addEventListener('fetch', e => {
     if (req.headers.has('range')) return;
     const k = req.mode === 'navigate' && /\/$|index\.html$/.test(u.pathname) ? key('./') : key(req.url);
     if (/\/docs\/[^/]+\.bin$/.test(u.pathname) || /\.(png|jpg|svg|woff2?)$/.test(u.pathname)) { e.respondWith(cacheFirst(e, k)); return; }
-    e.respondWith(networkFirst(e, k)); return;
+    e.respondWith(networkFirst(e, k, /\.json$/.test(u.pathname) ? 30000 : 8000)); return;
   }
   if (CDN.includes(u.hostname)) e.respondWith(cacheFirst(e, req.url));
 });
