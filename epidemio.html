@@ -106,6 +106,7 @@ th[aria-sort="ascending"]::after{content:" ↑"}
 .fgrp .flabel{font-weight:700;font-size:12.5px;color:var(--text-primary)}
 .fgrp select{min-width:210px}
 .wkgrp{flex:1 1 340px;min-width:260px}.wkgrp[hidden]{display:none}
+.rgi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rgi label{display:grid;gap:3px;font-size:12px;font-weight:600;color:var(--text-secondary,inherit)}.rgi input{font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-0);color:inherit;min-width:0;width:100%;box-sizing:border-box;color-scheme:light dark}
 .wkchecks{display:flex;flex-wrap:wrap;gap:3px 12px;max-height:120px;overflow:auto;padding:7px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface-0)}
 .wkchecks label{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:500;white-space:nowrap;cursor:pointer}
 .wkchecks .wkall{font-weight:700;color:var(--text-primary);width:100%;border-bottom:1px solid var(--grid);padding-bottom:4px;margin-bottom:2px}
@@ -136,6 +137,10 @@ th[aria-sort="ascending"]::after{content:" ↑"}
   <div class="fgrp wkgrp" id="wkgrp">
     <span class="flabel">Semaines épidémiologiques <span class="ksc" id="wkn" style="font-weight:500"></span></span>
     <div class="wkchecks" id="wkchecks"></div>
+  </div>
+  <div class="fgrp" id="rggrp">
+    <span class="flabel">Période personnalisée <span class="ksc" id="rgn" style="font-weight:500"></span></span>
+    <div class="rgi"><label>Du <input type="date" id="rgd1"></label><label>Au <input type="date" id="rgd2"></label></div>
   </div>
   <div class="fgrp">
     <span class="flabel">Rapport (filtre en cours)</span>
@@ -395,6 +400,7 @@ $('#prov').addEventListener('change', () => { SEL = null; shapes.forEach(x => x.
 $('#reset').addEventListener('click', () => {
   SEL = null; shapes.forEach(x => x.el.classList.remove('sel')); $('#prov').value = '';
   checked = new Set(WEEKS.map((_, i) => i)); document.querySelectorAll('#wkchecks input').forEach(c => c.checked = true);
+  $('#rgd1').value = $('#rgd2').value = ''; $('#rgn').textContent = '';
   metric = 'c'; $('#metric').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === 'c'));
   apply();
 });
@@ -447,8 +453,24 @@ function buildWeekChecks() {
     const t = e.target;
     if (t.id === 'wkall') { checked = t.checked ? new Set(WEEKS.map((_, i) => i)) : new Set(); box.querySelectorAll('.wkc').forEach(c => c.checked = t.checked); }
     else if (t.classList.contains('wkc')) { const i = +t.value; if (t.checked) checked.add(i); else checked.delete(i); const a = $('#wkall'); if (a) a.checked = allW(); }
+    $('#rgd1').value = $('#rgd2').value = ''; $('#rgn').textContent = '';
     apply();
   });
+  buildRange();
+}
+/* ---------- période personnalisée « Du … Au » : coche les semaines épidémiologiques qui la couvrent (données hebdomadaires) ---------- */
+function buildRange() {
+  const a = $('#rgd1'), b = $('#rgd2');
+  if (!HASW) { $('#rggrp').hidden = true; return; }
+  a.min = b.min = WEEKS[0]; a.max = b.max = DATA.updated;
+  const go = () => {
+    let lo = a.value, hi = b.value; if (lo && hi && lo > hi) { [lo, hi] = [hi, lo]; a.value = lo; b.value = hi; }
+    checked = (!lo && !hi) ? new Set(WEEKS.map((_, i) => i)) : new Set(WEEKS.map((_, i) => i).filter(i => { const m = WEEKS[i], s = addD(m, 6); return (!hi || m <= hi) && (!lo || s >= lo); }));
+    document.querySelectorAll('#wkchecks .wkc').forEach(c => c.checked = checked.has(+c.value)); const al = $('#wkall'); if (al) al.checked = allW();
+    $('#rgn').textContent = (lo || hi) ? '· ' + checked.size + ' semaine' + (checked.size > 1 ? 's' : '') + ' couverte' + (checked.size > 1 ? 's' : '') : '';
+    apply();
+  };
+  a.addEventListener('change', go); b.addEventListener('change', go);
 }
 
 /* ---------- téléchargement du tableau (Excel .xlsx / CSV), comme la page Évaluations ---------- */
