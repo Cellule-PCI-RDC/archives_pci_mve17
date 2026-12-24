@@ -1,8 +1,14 @@
 {
  "v": 1,
- "upd": "2026-12-24T12:26:27",
+ "upd": "2026-12-24T12:28:46",
  "note": "Accès des usagers (chiffrés). Ne pas modifier à la main : utilisez « Gérer les accès » dans l’application.",
  "u": {
+  "42213cffcbc4b0f569c2831c7fd32482": {
+   "s": "/nrs/M7A6HM1CltOsoxcUg==",
+   "it": 200000,
+   "iv": "gLeupIPvMW4XbNYG",
+   "ct": "NCK2G2S/Yh/gKHHIQn5HrPsV2R+/J8utdEFFjtmOFNtgs5YnSMd4XI9TF40FTabtSejNIX+wMs2jsVPst4Fi+NtFloyFxLsuaLBpmu5ZDlnQTshKwldK3b/8bydW0NTMpMbdsnWwv0Z/hwW3X9wW1LqLLxWrHzs/ajnIGcTbnaUwO2cAVW0uy7swwJvKvcNL5wjw1oQoCrADoqjuFw+U/EGd6HGjqUeuEbwefZLG+9vsfRptFaXGS+iLm3Abbb+G8Bliv4zLPpTi0oVyptDkASPSuxyonsWFX7MW0QoYkBvDgl1zwp8W/wjLTld3w4vAaqZUFaXvMn9ZpnUk6ExPhvgLqhdhdsgZtgOSRttzoBEkbgAR/NIsA3ZVezR4sso1INSV74aPjk1LMvcH4ha3B0D8eHh25DEQoFYIqMzlCh6xImYfoYKaFpY3RGowVtzL1mDuyuMVVHpPsQ=="
+  },
   "96886cfa1cea0ab04be9afef6f4cc709": {
    "s": "WAAUbGymQS+8NO8jHqtcHg==",
    "it": 200000,
@@ -17,9 +23,9 @@
   }
  },
  "r": {
-  "s": "3oStHzjlEzFtyQUY38J+fQ==",
+  "s": "0v2RfCDXnbZyVmrcSDmYPQ==",
   "it": 300000,
-  "iv": "R3pC9qPxJsYUtuzw",
-  "ct": "1hnNCJcNT1pAGPpDFVom2YCpBM9Bbo961HFrDVsrO5THgLiPhhNx+6y3SR8Dtq+dl5vjrF7xHgyo1x0XFBWqlnew8oFmceu8MlaLclF4lrwa8OXVJc3CoJmnxdLgHuCi7PsvpiD+OOLRevK58jQAyY5Mim0yiqr0tj8OFkSmfKjpIfs1GgRDIPQJjbbZ3GjdRcBgI6w0DdqAqhSOiV8AXlxyedQS219jJO3kTXxwaiSF1FDVrh1CuM+JKlYyEKU/xWG6EtQfjcr5PsL5bp7bfjJTK08Rm1xNQ4elErHUEwUmPNdIQ16FOtfEFg56VLbIEfgQLYr8Uzx93vzxIr6YIFxfxHzGPRDbJvP1ytj4vNhEyPle0qiLr78nHfHeZfrUEid4Y3yBxnNv2IPmrLzfrcPVEOsxZfgIQbGIVw+mSQvWYcY0dACI3tQGPBz/I6QjrVZRpy8BMC1nzLuj76Ujj1FjC78gEcZI6OjArsom933jyFusOcID/XM3c8c9rzs3ccHr4UI/NyeABkponRIXLnpZhvsyxCJflp/ar9rfYb+QdFsYSE86flYiSNRmKWjz7KFpCG2agcTcJXivRcJXWqyWoAKXnqlJGJ3XXttZCIBHxKtmz20mvPnWHvOhiw0tbVmlhL8orqVA3kyCXdj1HX1ipp2osy+1Pc9X5whqBlihtPoS4B1QGdMBUImgd5kxf5A8D1G64bncpTQ7PGdlLe9nkaNzXqp8/cIXoGvveLk="
+  "iv": "p6U3chPs0D3aS3tK",
+  "ct": "gaia84SKXn5eHZlqqXih493UFDNwpQCCe5k7BitqJfMkWTuMgkmXlCTlgvDk/7DyW2QBmI3zx39oLxif/l8z6pkrdFpIOr6crzaF9wJgrWUuBye+nqwpYK/xWHHV+VIcZkhdbHQTg8CVNO9KYUSkVfMGFC0oOPyIQurC3vYPnQA9dYRcDLF1cVcaOJl4wIfHw2G847oWpe1aF3BWELW9561GQuZz6PDSe9joxeckTlk9aPAOTVW1Cq/aZqR0ZPL6ZTc7Y9Yn9gJ5AZ0KyWyDypvUASy9fKjaQ0LynvA0Apg7rGchT5lG162P5iw/4sITNe4EVdiytIvHjouIORVx85kJ1V0Xm7JMq+fp0eDRyzx/kv7uKUiavxRPL1NGC+HaqL0ZhSxsxn3e6fEdHsOrYcQqBXqr6zTNEavTtdhr0/Z4TMxTLOMO1JjQ8I1WZsCwXSQcGIZK7RqyxQipH86rG2Huuc00iyiXvSXYv4fVnFXWfwYr6W3WDdfoXh7vXEu0V2cMoQltrMIhSIV6bsn6g/f0iGEG2/wm0PIPFzsewWG3Sxxw3M/xswI6Ry7GD68PcoU4vMl9snrcroTI7yovAQ82uLaGPsPKnxlKSB5J2g1La3g+P8o+SH90L123NdsHkbOpU5Kwox2QXAdD37BsO3bi6e7t7ZeI9y7AiQ9Dz6vJg33dPQyIFHBbnExr/rSCXyNaAwXT1vaH83Cv3tV/BK81bbZVwxANLznBc2n54FOn6tzUv07AsGeyLWsskJQSSn58lUCG4blt7q8C+xXqyaTJiZY4vbEmxFyoP+lKreJyq9Rn+2COYta1dZrrGMAzuSVOo4QTuXcj+FePRk9lSUCSyTB3E5lPt6S8fxad1PEvsu9esU8Y0aXz/iOpCKdzEty2NG/5uX9e09Ti++XvU3e3hc2NlgTNbeQ6DJLf0FA3hU6y8hGvMBdfBLmw8M0U01eTUs0c/lJG4UFyzVqAoKT5BZXWVZEwc/mYz7DXgXAWpK1mA9tvZOtao2UXtV0WAkfaqt+J+pSSuM1yx3yDGmxfoea0RZ/tjoyHSs2WahpJZCgAJmXXKuZerPt0Mn+78AD7pGZf4Yjv2VjeAKc="
  }
 }
