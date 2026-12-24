@@ -534,16 +534,20 @@ function rMap(X, E, st, m, title, scope) {
   const [a, g] = rHead(X, title, (st.p ? 'Province ' + st.p + (st.sel ? ' — zone de santé ' + st.sel + ' (contour épais)' : '') : 'Ensemble des 519 zones de santé') + ' · ' + E.LABEL[m] + ' par zone de santé.', scope, st.asOf || D.updated);
   const bx = 48, by = 140, bw = 820, bh = 520, sc = Math.min(bw / (x1 - x0), bh / (y1 - y0)), ox = bx + (bw - (x1 - x0) * sc) / 2, oy = by + (bh - (y1 - y0) * sc) / 2, T = ([x, y]) => [ox + (x - x0) * sc, oy + (y - y0) * sc];
   const col = v => { if (!v) return rEMPTY; let i = 0; while (i < B.length - 1 && v >= B[i + 1]) i++; return rPAL[i]; };
+  const lx = 900;
+  g.grp(() => {
   R.forEach(([f, r]) => { const z = E.byName[f.n]; r.forEach(q => g.poly(q.map(T), col(z ? z[m] : 0), '#ffffff', .5)); });
   provs.forEach(f => rings(f.t, f.g).forEach(q => g.poly(q.map(T), null, '#1b2a4a', .8)));
   if (st.sel) { const f = feats.find(f => f.n === st.sel); if (f) rings(f.t, f.g).forEach(q => g.poly(q.map(T), null, '#1b2a4a', 2.4)); }
-  const lx = 900; X.ct(g, 'LÉGENDE · ' + E.LABEL[m].toUpperCase(), lx, 140, '700 15px ' + FN, X.NV);
+  X.ct(g, 'LÉGENDE · ' + E.LABEL[m].toUpperCase(), lx, 140, '700 15px ' + FN, X.NV);
   [[rEMPTY, '0']].concat(B.map((v, i) => [rPAL[i], i === B.length - 1 ? '≥ ' + rnf(v) : rnf(v) + (B[i + 1] - 1 > v ? ' – ' + rnf(B[i + 1] - 1) : '')])).forEach(([c, t], i) => { const yy = 168 + i * 24; g.fillStyle = '#d8d6d0'; g.fillRect(lx - 1, yy - 1, 30, 16); g.fillStyle = c; g.fillRect(lx, yy, 28, 14); X.ct(g, t, lx + 40, yy - 2, '14px ' + FN, '#1d2433'); });
   g.fillStyle = '#ffffff'; g.fillRect(lx, 368, 28, 14); g.poly([[lx, 368], [lx + 28, 368], [lx + 28, 382], [lx, 382]], null, '#1b2a4a', 1.2); X.ct(g, 'Contour : province', lx + 40, 366, '14px ' + FN, '#1d2433');
+  }, 'Carte et légende');
   const top = E.zones.filter(z => (!st.p || z.p === st.p) && z[m] > 0).sort((u, v) => v[m] - u[m]).slice(0, 10), mx = top.length ? top[0][m] : 1;
   X.ct(g, 'ZONES LES PLUS TOUCHÉES', lx, 402, '700 15px ' + FN, X.NV);
   if (!top.length) X.ct(g, 'Aucune zone concernée.', lx, 428, '14px ' + FN, '#6b7385');
-  top.forEach((z, i) => { const yy = 428 + i * 23; X.ct(g, (z.z + ' · ' + z.p).slice(0, 30), lx, yy, (z.z === st.sel ? '700 ' : '') + '13px ' + FN, '#1d2433'); X.ct(g, rnf(z[m]), lx + 330, yy, '700 13px ' + FN, '#1d2433', 'right'); X.hb(g, lx, yy + 17, 330, 3, z[m] / mx, '#3987e5'); });
+  if (top.length) g.chart({ t: 'bar', rev: true, cats: top.map(z => (z.z + ' · ' + z.p).slice(0, 30)), ser: [{ n: E.LABEL[m], c: '#3987e5', v: top.map(z => z[m]), lb: top.map(z => rnf(z[m])) }], leg: false, max: Math.ceil(mx * 1.18), gap: 40, px: 12, lpx: 12, box: [lx - 16, 420, 376, top.length * 23 + 18] }, () =>
+  top.forEach((z, i) => { const yy = 428 + i * 23; X.ct(g, (z.z + ' · ' + z.p).slice(0, 30), lx, yy, (z.z === st.sel ? '700 ' : '') + '13px ' + FN, '#1d2433'); X.ct(g, rnf(z[m]), lx + 330, yy, '700 13px ' + FN, '#1d2433', 'right'); X.hb(g, lx, yy + 17, 330, 3, z[m] / mx, '#3987e5'); }));
   return a;
 }
 function rTable(X, E, st, scope, AS) {
