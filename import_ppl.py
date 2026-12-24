@@ -14,7 +14,7 @@ from xml.sax.saxutils import escape
 import requests
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-SRC = "ppl_import.enc"
+SRC = os.environ.get("PPL_IMPORT_FILE") or "ppl_import.enc"   # autre fichier possible (ex. ppl_bdbv_import.enc)
 
 
 ENKETO_PPL = "ZTKeReRt"   # lien du formulaire PPL : https://ee.kobotoolbox.org/x/ZTKeReRt
@@ -58,7 +58,7 @@ def main():
         if not (os.environ.get(k) or "").strip():
             sys.exit(f"{k} absent : voir les instructions d'installation du formulaire PPL.")
     if not os.path.exists(SRC):
-        print("ppl_import.enc absent : import déjà réalisé, rien à faire."); return
+        print(f"{SRC} absent : import déjà réalisé, rien à faire."); return
     raw = open(SRC, "rb").read()
     try:
         recs = json.loads(gzip.decompress(AESGCM(base64.b64decode(os.environ["PPL_IMPORT_KEY"].strip())).decrypt(raw[:12], raw[12:], None)))
@@ -144,7 +144,7 @@ def main():
     except requests.RequestException:
         pass
     if err:
-        sys.exit("Import incomplet : ppl_import.enc est conservé pour pouvoir relancer.")
+        sys.exit(f"Import incomplet : {SRC} est conservé pour pouvoir relancer.")
     open(".import_ok", "w").write("ok")
 
 
