@@ -1,6 +1,6 @@
 {
  "v": 1,
- "upd": "2026-12-23T19:10:24",
+ "upd": "2026-12-24T12:26:27",
  "note": "Accès des usagers (chiffrés). Ne pas modifier à la main : utilisez « Gérer les accès » dans l’application.",
  "u": {
   "96886cfa1cea0ab04be9afef6f4cc709": {
@@ -8,12 +8,18 @@
    "it": 200000,
    "iv": "dVioPzs1OugwDo2V",
    "ct": "h6gdlRWSfPWictG0ldI9SiL0Rgl+5d8Alq0gwLYmLy+UJoTfEGP7amA7EAzXBfk8zGYrmzwY6w/9nzmLWzv37JuKfU0wjfAP1gW+IrputkVatabdWepT9agkhx8qgMZFo0LxYQcWLVbRi6sJSxiEkbLI2O0y1inYU74EAuGQJT6XSWDuwHD8KsgtcpIWBHZMeE7MGyUG8UFOUfejyIjpWif1AMMvF3kKsH2wEjtvOnNExbq8A/jYDrttQKTsYOUBaAm0wUKzb5QI+sQDZwCZ/iX9C3xzSDwNATDFg3VBucOW33dd+TG3PzPMb9qraXb9niNajQ+r4yrtiPD4pxQE+938vMrH5CupWsZZD2RqweaSWEUv6xRPqPJC3GOWd5+Gbg5W3PQq86jANBU1BQbMQxkWlgYEzuS+AxxPDk3u5gXnsBFORFNvTQqyN6CKtvA2+7AW9wHJ"
+  },
+  "bf750306e845a250ace42eaf5fa538ad": {
+   "s": "yEPZYHZmgNB6i97lCT/RXw==",
+   "it": 200000,
+   "iv": "mafLfG4svRLg5b1O",
+   "ct": "VHnJphXSLGoykyEBTYQsd8xFjLq+vs20xpXtvlGUIZ5ToVwGc/Yq8KRSl6QIkyqmxYCG5eRVwOl+Kb8xAd56lUMq/vbhmIoqEb+SV0fFzoMZVmHYoWVb4/wsSoqNPiVo93w/60c0RbPC0Gbcioy50Cov2YrkIov//cBlFAH/BGtFWbkBilvA7UiV24EANHTjUnPagwRNngJEKhu4IzMVCfOWeiGFzotjrnCsCA5dYrvLLGnp9FAiZFVSAShxSfTYlp/kMMQu13yweNWscpnnjHOOn3xPPedPA8XQpLgBY9NVqrRqM8pwBG+SeIY4JpjBqi0GYXnFavSR"
   }
  },
  "r": {
-  "s": "JGzc5FpABliFKGq4fy7xpg==",
+  "s": "3oStHzjlEzFtyQUY38J+fQ==",
   "it": 300000,
-  "iv": "NOtGmjs5CRSwO3LB",
-  "ct": "SEtinMiPk++VC5bW1bOuMDWsRzh5kutNATwkUdlds3sjC94RY/8VUUDd0krAbPhWIVT0Khovi0VVox262I7rnQbl772FTHIgKzc/metGjG0ER0G7oeZ61b53Vg8Xb6d5/gaDU2YscLwqG/oavjqtHk/JjibOwmKe/7SgSevGAG+Z5b8CQfW5DRuSC1CbWdsw/shwcPpPZUwREAptrtGnmijqaQZtW01Zcj1DYrQPRAX667lo9yxHYfCaIjCyUAjWgHFRzF+fFOcdHhmcPmihxn3ndeMEPqPrTb8Ry7B8XLNG+gvcUCgwg21Iu6MiA1e72hMf54whoiAbCCqf/WMQlK9auxO+Bg1Fl7jIwMxZfDi7NY4JduKARlVL8FFxmwF2UzrqCvY="
+  "iv": "R3pC9qPxJsYUtuzw",
+  "ct": "1hnNCJcNT1pAGPpDFVom2YCpBM9Bbo961HFrDVsrO5THgLiPhhNx+6y3SR8Dtq+dl5vjrF7xHgyo1x0XFBWqlnew8oFmceu8MlaLclF4lrwa8OXVJc3CoJmnxdLgHuCi7PsvpiD+OOLRevK58jQAyY5Mim0yiqr0tj8OFkSmfKjpIfs1GgRDIPQJjbbZ3GjdRcBgI6w0DdqAqhSOiV8AXlxyedQS219jJO3kTXxwaiSF1FDVrh1CuM+JKlYyEKU/xWG6EtQfjcr5PsL5bp7bfjJTK08Rm1xNQ4elErHUEwUmPNdIQ16FOtfEFg56VLbIEfgQLYr8Uzx93vzxIr6YIFxfxHzGPRDbJvP1ytj4vNhEyPle0qiLr78nHfHeZfrUEid4Y3yBxnNv2IPmrLzfrcPVEOsxZfgIQbGIVw+mSQvWYcY0dACI3tQGPBz/I6QjrVZRpy8BMC1nzLuj76Ujj1FjC78gEcZI6OjArsom933jyFusOcID/XM3c8c9rzs3ccHr4UI/NyeABkponRIXLnpZhvsyxCJflp/ar9rfYb+QdFsYSE86flYiSNRmKWjz7KFpCG2agcTcJXivRcJXWqyWoAKXnqlJGJ3XXttZCIBHxKtmz20mvPnWHvOhiw0tbVmlhL8orqVA3kyCXdj1HX1ipp2osy+1Pc9X5whqBlihtPoS4B1QGdMBUImgd5kxf5A8D1G64bncpTQ7PGdlLe9nkaNzXqp8/cIXoGvveLk="
  }
 }
