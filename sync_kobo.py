@@ -41,6 +41,10 @@ def summarize(rows):
 # Les Sitreps sont publics : seuls les champs affichés par l'application sont publiés (pas de métadonnées Kobo,
 # GPS, identifiants d'appareil ni nom d'utilisateur Kobo).
 PUBLIC_FIELDS = {"province", "zone_sante", "date_rapport", "version_rapport", "rapporteur", "_submission_time", "end", "_id"}
+# Formulaire en vigueur « Présentation PCI/WASH-EDS de la DPS » : période, chiffres clés provinciaux (totaux) et textes
+PUBLIC_FIELDS |= {"date_debut", "date_fin", "nb_zs_province", "rapport_id", "cas_p", "cas_c", "deces_comm_c", "deces_ess_c",
+                  "deces_ct_c", "eds_p", "alertes_eds_p", "swabs_p", "ppl_p", "ppl_c", "ppl_invest_p",
+                  "points_positifs", "points_ameliorer", "pistes_solution"}
 
 def public_row(r):
     return {k: v for k, v in r.items() if k.split("/")[-1] in PUBLIC_FIELDS or re.match(r"act\d+_(statut|realisations|defis)$", k.split("/")[-1])}
