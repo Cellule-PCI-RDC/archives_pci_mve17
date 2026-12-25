@@ -4,11 +4,11 @@
    "id": "sitreps",
    "type": "kobo",
    "titre": "Soumettre votre Sitrep",
-   "formulaire": "Rapport journalier de situation (SITREP) PCI – MVE (17ème épidémie, RDC)",
+   "formulaire": "Données PCI/WASH-EDS – Présentation modèle DPS (MVE 17)",
    "url": "https://ee.kobotoolbox.org/x/wPbArYUo",
    "alimente": "Sitreps",
    "delai": "environ 5 minutes",
-   "fiches": 5
+   "fiches": 6
   },
   {
    "id": "evaluations",
@@ -61,5 +61,5 @@
    "fiches": 11
   }
  ],
- "upd": "2026-12-25T11:06:50"
+ "upd": "2026-12-25T18:06:58"
 }
