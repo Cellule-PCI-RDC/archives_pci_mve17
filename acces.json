@@ -1,6 +1,6 @@
 {
  "v": 1,
- "upd": "2026-12-24T12:28:46",
+ "upd": "2026-12-26T10:21:46",
  "note": "Accès des usagers (chiffrés). Ne pas modifier à la main : utilisez « Gérer les accès » dans l’application.",
  "u": {
   "42213cffcbc4b0f569c2831c7fd32482": {
@@ -8,6 +8,12 @@
    "it": 200000,
    "iv": "gLeupIPvMW4XbNYG",
    "ct": "NCK2G2S/Yh/gKHHIQn5HrPsV2R+/J8utdEFFjtmOFNtgs5YnSMd4XI9TF40FTabtSejNIX+wMs2jsVPst4Fi+NtFloyFxLsuaLBpmu5ZDlnQTshKwldK3b/8bydW0NTMpMbdsnWwv0Z/hwW3X9wW1LqLLxWrHzs/ajnIGcTbnaUwO2cAVW0uy7swwJvKvcNL5wjw1oQoCrADoqjuFw+U/EGd6HGjqUeuEbwefZLG+9vsfRptFaXGS+iLm3Abbb+G8Bliv4zLPpTi0oVyptDkASPSuxyonsWFX7MW0QoYkBvDgl1zwp8W/wjLTld3w4vAaqZUFaXvMn9ZpnUk6ExPhvgLqhdhdsgZtgOSRttzoBEkbgAR/NIsA3ZVezR4sso1INSV74aPjk1LMvcH4ha3B0D8eHh25DEQoFYIqMzlCh6xImYfoYKaFpY3RGowVtzL1mDuyuMVVHpPsQ=="
+  },
+  "69e30745b70db39e61bbd9e9094406fe": {
+   "s": "8Yzwzo/anfmow28Beej8IQ==",
+   "it": 200000,
+   "iv": "EJ+t8tOeuYWAkUBG",
+   "ct": "A68pfQ0PtyLWpFGUCDpBb8BALLP1Jo/c5StBcTQKnUK5x6dxV5639DZ512sS1Jbqy86Q5WxkFdCV4uHeZd/5rYAkD/Peu/qL+Hzvrailcb1u8GA6apPcpHvl6tUBe1kQqwQ2ILXB2wFqUTGRg0hgAJ7132d+jqepxKcektH7RDUi1uTJ/54U+mnVArTp57r2jJGis8cBl2pOCrx9jhDMF+iomhfzIU8CpWdY9j5fJ5Ut2fQ/PW+ytPN/z96FS4pvTMXdaSwik42QiDBBFZYPsReaJo/5dZt3OXQjlkmRP8enUbqgSI0kiPd/dYc/CEzkAlTmo4o5bJFUy0hUH/vzfmnTKp27uoRrA8Nzqy/srNyuHMcuzWel1r8="
   },
   "96886cfa1cea0ab04be9afef6f4cc709": {
    "s": "WAAUbGymQS+8NO8jHqtcHg==",
@@ -23,9 +29,9 @@
   }
  },
  "r": {
-  "s": "0v2RfCDXnbZyVmrcSDmYPQ==",
+  "s": "Ukk4SvvvhyPy7QqP99zWSQ==",
   "it": 300000,
-  "iv": "p6U3chPs0D3aS3tK",
-  "ct": "gaia84SKXn5eHZlqqXih493UFDNwpQCCe5k7BitqJfMkWTuMgkmXlCTlgvDk/7DyW2QBmI3zx39oLxif/l8z6pkrdFpIOr6crzaF9wJgrWUuBye+nqwpYK/xWHHV+VIcZkhdbHQTg8CVNO9KYUSkVfMGFC0oOPyIQurC3vYPnQA9dYRcDLF1cVcaOJl4wIfHw2G847oWpe1aF3BWELW9561GQuZz6PDSe9joxeckTlk9aPAOTVW1Cq/aZqR0ZPL6ZTc7Y9Yn9gJ5AZ0KyWyDypvUASy9fKjaQ0LynvA0Apg7rGchT5lG162P5iw/4sITNe4EVdiytIvHjouIORVx85kJ1V0Xm7JMq+fp0eDRyzx/kv7uKUiavxRPL1NGC+HaqL0ZhSxsxn3e6fEdHsOrYcQqBXqr6zTNEavTtdhr0/Z4TMxTLOMO1JjQ8I1WZsCwXSQcGIZK7RqyxQipH86rG2Huuc00iyiXvSXYv4fVnFXWfwYr6W3WDdfoXh7vXEu0V2cMoQltrMIhSIV6bsn6g/f0iGEG2/wm0PIPFzsewWG3Sxxw3M/xswI6Ry7GD68PcoU4vMl9snrcroTI7yovAQ82uLaGPsPKnxlKSB5J2g1La3g+P8o+SH90L123NdsHkbOpU5Kwox2QXAdD37BsO3bi6e7t7ZeI9y7AiQ9Dz6vJg33dPQyIFHBbnExr/rSCXyNaAwXT1vaH83Cv3tV/BK81bbZVwxANLznBc2n54FOn6tzUv07AsGeyLWsskJQSSn58lUCG4blt7q8C+xXqyaTJiZY4vbEmxFyoP+lKreJyq9Rn+2COYta1dZrrGMAzuSVOo4QTuXcj+FePRk9lSUCSyTB3E5lPt6S8fxad1PEvsu9esU8Y0aXz/iOpCKdzEty2NG/5uX9e09Ti++XvU3e3hc2NlgTNbeQ6DJLf0FA3hU6y8hGvMBdfBLmw8M0U01eTUs0c/lJG4UFyzVqAoKT5BZXWVZEwc/mYz7DXgXAWpK1mA9tvZOtao2UXtV0WAkfaqt+J+pSSuM1yx3yDGmxfoea0RZ/tjoyHSs2WahpJZCgAJmXXKuZerPt0Mn+78AD7pGZf4Yjv2VjeAKc="
+  "iv": "xfXo7UFiksUnXfFV",
+  "ct": "PhfFfaQTIgLC3/vs9XGZnVaqhBcuEjeHrzqCrJPzpYAYl4WO2m+9fgvwVEzajVTJj7eVtMegyxkSLi9vaw/ve4/dhblJrjAvbfm3Rx/o2qJrUtpP13Qn3XyYs/zJSN7eIDP68PxdkC4LR55GD4v09oz8Mm6h72uMbC3oVgea5bXkQWargZIrQZuacAtALC6ED216k2Fz93sTfGWCgkkTfWI8TxOtLewJj3hX99+5tQkVL5wBZ3aXS5vUb3x9MoBXtWCRBmkZhkiyfPhidxH+lF13wjwzmHQ8dfawgposqR3YhfI1rzKjfaSCn4xlYfAOlHQ2qsMHJnHOoN3sg3ODtJGdTk5eJI2Vwn2XBdbLUT7GR41HCAMYEt71O5vQ+8XHzubla1zMKKJSOcrLab+E3If/8lFpZDD87uDeiMOZ6EQzwcTWQnk5/OxJTwi+cqCmsyxXKw5+PmC41eRcLTnSIznm1Ftctr7VLXbw6Ji5j3VIlWdTbT/jptZBTPcnBbUHhinIZd9UIiAZM5NKgH1G5DKa9AZJF6cE/K/V2M9s2YQBg0hDXcnTCy4BE3Co+JfZjAXksabUFgxosHmIqPKA0jf4m6rJLbp90ivgfRuRIL5sZAe0Uw7D52q4+0jxm1cXf+bsqKda4O0xgEeqEkh/gJMNGmXArfUaJRU/6BnZhbfzmJLF0Zrb/OqibLnG152Llwoo999RYRPakzmm5DvlPa26cTSZ5VBLK6K+zOOnlDTfsHDIp1RhaGPLhPwyxCnT4HUpVhjooNOB0cHByA7WrJjMcsrZohLU6Laclgrvus/gyWRVU56wcFO9wufxXPpSR6xP9wJHe4p/FaGr0AL0O8lwIe817+fnnDZDCbUpMfq5BQbJYM3H3prCnQBik5h7bJs7jcwpZJkFrhoL5XaYxkDq/hToPd408Vi820MXbpnJ87+VU8CfMS8gDvLngFZnHl3v5j8gDdrKT11tm5oSFX3Otveeu55yR1HluPBQjDAEiYFZ4Hq1pJbMRjdfL/qNgw+p2LlGNIiU3JWMoowO27MGOw5viUoMzrjQE9byYm/1SSIHhGFvRXGgpn4T/lINc4fkMrRy0wBgS0u6MPp2iKXG2TDIRMXmr/sK8U+DxHJ4kkCIIcSzYiJ6QF0So1FLS/VMRuf21A4am4Tbsgqzc7INByu1LL24GjdTmKP7kE///PzXRi0ITmdc5Ee1KTb4mrFzWy2UvblqjUJt7f/dYCmYnj0oFhEqgixhFZIW/c4IyVLj/sniInYxdnKZDeO6kpHRQUu+D/vaooYzw2XLKgHyin4IWIklkxLNkvkbdHtsAao6Byo+SQYKiWPHGC4VGG4MUMf6DCyHV0yQNwb2N2BphqDrseI/CuK9IGqmjIo2RN56671w3GBtNrs/KByTN6Y67kA96gL3hYU+jazTAyXkoEtyiF4nOWs="
  }
 }
