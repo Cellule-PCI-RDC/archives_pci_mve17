@@ -1,11 +1,11 @@
 """
-Synchronisation des PPL infectés (formulaire Kobo « Base PPL infectés – MVE 17 ») → ppl.enc.json
+Synchronisation des PPL infectés (formulaire Kobo « PPL_BDBV », UID aQWgY8rtSBxTpZg6mqyCtm) → ppl.enc.json
+Depuis le 26/12/2026, ce formulaire remplace « Base PPL infectés – MVE 17 » (aYYZXuZGBcYrNFP67XqzgJ).
 
 Les noms, ID EPID, N° de base centrale et observations ne quittent JAMAIS Kobo : seules les variables
 utiles aux visuels sont publiées, puis chiffrées (AES-256-GCM, clé dérivée du code d'accès).
 
-Variables : KOBO_TOKEN (secret), ACCESS_CODE (secret) ; KOBO_UID_PPL et KOBO_SERVER facultatifs
-(le formulaire est retrouvé grâce à son lien Enketo ZTKeReRt).
+Variables : KOBO_TOKEN (secret), ACCESS_CODE (secret) ; KOBO_UID_PPL (défaut : PPL_UID ci-dessous) et KOBO_SERVER facultatifs.
 
 Test local à partir du classeur Excel :  python sync_ppl.py --xlsx BDD_PPL.xlsx
 """
@@ -94,14 +94,15 @@ def build(recs):
                      "categorie", "investigation", "etat", "date_etat", "doublon"], "rows": rows}
 
 
-ENKETO_PPL = "ZTKeReRt"   # lien du formulaire PPL : https://ee.kobotoolbox.org/x/ZTKeReRt
+PPL_UID = "aQWgY8rtSBxTpZg6mqyCtm"   # formulaire PPL_BDBV : alimente Évaluations › PPL infectés
+ENKETO_PPL = "ZTKeReRt"   # ancien formulaire (recherche par lien Enketo, si PPL_UID est vidé)
 
 
 def find_uid(srv, h):
     """UID du formulaire PPL : variable KOBO_UID_PPL si elle existe, sinon recherche du formulaire
     dont le lien Enketo est ENKETO_PPL (ou la variable KOBO_ENKETO_PPL) parmi les projets du compte."""
     import requests
-    uid = (os.environ.get("KOBO_UID_PPL") or "").strip()
+    uid = (os.environ.get("KOBO_UID_PPL") or PPL_UID).strip()
     if uid:
         return uid
     ek = (os.environ.get("KOBO_ENKETO_PPL") or ENKETO_PPL).strip().rstrip("/").split("/")[-1]
