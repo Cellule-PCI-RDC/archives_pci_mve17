@@ -1,4 +1,4 @@
-name: Synchroniser les PPL infectés (formulaire Kobo PPL)
+name: Synchroniser les PPL infectés (formulaire Kobo PPL_BDBV)
 on:
   schedule: [{cron: "23 * * * *"}]   # toutes les heures
   workflow_dispatch:
@@ -13,7 +13,7 @@ jobs:
       # clé propre à la rubrique « ppl » : code principal + "|ppl" (vide si le secret manque)
       ACCESS_CODE: ${{ (secrets.ACCESS_CODE || secrets.ACCES_CODE) && format('{0}|ppl', secrets.ACCESS_CODE || secrets.ACCES_CODE) || '' }}
       KOBO_SERVER: ${{ vars.KOBO_SERVER }}
-      KOBO_UID_PPL: ${{ vars.KOBO_UID_PPL }}
+      KOBO_UID_PPL: aQWgY8rtSBxTpZg6mqyCtm   # formulaire PPL_BDBV (remplace l'ancienne base PPL)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
