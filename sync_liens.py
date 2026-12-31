@@ -20,9 +20,10 @@ KNOWN = {
     "KOBO_UID_DOCS": ("documents", "Déposer un document (compte rendu, rapport, plan…)", "Docs & Liens › Documents", "environ une heure"),
     "KOBO_UID_PPL": ("ppl", "Déclarer ou mettre à jour un PPL infecté", "Évaluations › PPL infectés", "environ une heure"),
     "KOBO_UID_PPL_INV": ("ppl_inv", "Investigation approfondie d’un PPL infecté", "Évaluations › PPL investigués", "environ une heure"),
+    "KOBO_UID_CTE": ("cte", "Effectuer une évaluation PCI d’un centre de traitement Ebola (CTE)", "Évaluations › Évaluations CTE", "environ une heure"),
     "KOBO_UID_EDS": ("eds", "Remplir la fiche EDS (enterrement digne et sécurisé)", "Évaluations › EDS", "environ une heure"),
 }
-ORDER = ["sitreps", "evaluations", "eds", "ppl", "ppl_inv", "documents"]
+ORDER = ["sitreps", "evaluations", "cte", "eds", "ppl", "ppl_inv", "documents"]
 PPL_UID = "aQWgY8rtSBxTpZg6mqyCtm"   # formulaire PPL_BDBV, utilisé désormais pour les PPL infectés
 ENKETO_PPL = "ZTKeReRt"           # formulaire PPL retrouvé par son lien si KOBO_UID_PPL n'est pas défini
 ENKETO_EDS = "CK9INjro"           # formulaire EDS retrouvé par son lien si KOBO_UID_EDS n'est pas défini
@@ -73,6 +74,8 @@ def main():
     if not tok:
         sys.exit("KOBO_TOKEN absent (secret du dépôt).")
     h = {"Authorization": "Token " + tok}
+    if not V.get("KOBO_UID_CTE"):
+        V["KOBO_UID_CTE"] = "a8XiN9ui6pgSkM47EUYxw3"     # formulaire d’évaluation PCI des CTE
     V["KOBO_UID_PPL"] = PPL_UID                      # formulaire PPL_BDBV (remplace « Base PPL infectés – MVE 17 »)
     if not V.get("KOBO_UID_PPL"):
         try:
