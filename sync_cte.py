@@ -33,6 +33,9 @@ def prov(v):
     for p in PROV:
         if sl(p) == k or (len(k) > 4 and sl(p).startswith(k)):
             return p.upper()
+    hit = [p for p in PROV if sl(p) in k]                 # ex. « Ituri / Bunia », « DPS Nord Kivu »
+    if hit:
+        return max(hit, key=lambda p: len(sl(p))).upper()
     return re.sub(r"\s+", " ", str(v or "")).strip().upper() or "NON PRÉCISÉE"
 
 
@@ -48,7 +51,7 @@ def items_from_form(survey):
         t, n = str(q.get("type") or ""), q.get("name") or q.get("$autoname")
         lab = q.get("label"); lab = (lab[0] if isinstance(lab, list) and lab else lab) or ""
         m = re.match(r"^(\d+)\.(\d+)\s*[–-]?\s*(.*)$", str(lab).strip(), re.S)
-        if "oui_non_na" in t and m:
+        if ("oui_non_na" in t or q.get("select_from_list_name") == "oui_non_na") and m:   # API Kobo : liste dans select_from_list_name
             out.append((n, int(m.group(1)), f"{m.group(1)}.{m.group(2)} {re.sub(r'\s+', ' ', m.group(3)).strip()}"))
     return out
 
@@ -147,6 +150,8 @@ def from_kobo():
         if not j.get("next"): break
         start += 1000
     print(len(subs), "évaluation(s) CTE dans Kobo ;", len(items), "critères")
+    if not items:
+        sys.exit("Aucun critère Oui/Non/NA trouvé dans le formulaire (liste « oui_non_na ») : vérifiez le formulaire déployé.")
     return subs, items
 
 
